@@ -1,3 +1,10 @@
+const fetchData = (endpoint, options, successCallback, errorCallback) => {
+  fetch(endpoint, options)
+    .then((response) => response.json())
+    .then(successCallback)
+    .catch(errorCallback);
+};
+
 function sendData(data, endpoint) {
   if (document.location.href.search('appspot.com') == -1) {
     var xhr = new XMLHttpRequest();
